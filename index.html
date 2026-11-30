@@ -6,6 +6,44 @@
   <title>BlockRoyale 1.8</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+      <div id="screen-game" class="screen">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top-Right Live Minimap -->
+      <div class="hud-minimap-box">
+        <canvas id="minimap" width="150" height="150"></canvas>
+        <div id="storm-timer">Storm: Safe</div>
+      </div>
+
+      <!-- Top-Left Controls & Status -->
+      <div class="hud-top-left">
+        <div id="hud-mode-label">Dropping In...</div>
+        <div class="controls-tip">Click Screen to Lock Aim • WASD Move • Space Jump/Glide • Shift Sprint</div>
+        <button class="mc-btn small-btn" onclick="exitMatch()">Leave Match</button>
+      </div>
+
+      <!-- Bottom-Center Health & Shield Bars -->
+      <div class="hud-bars">
+        <div class="bar-row">
+          <span>SHIELD</span>
+          <div class="bar-track">
+            <div id="shield-fill" class="bar-fill shield" style="width: 50%;"></div>
+          </div>
+          <span id="shield-text">50</span>
+        </div>
+        <div class="bar-row">
+          <span>HEALTH</span>
+          <div class="bar-track">
+            <div id="health-fill" class="bar-fill health" style="width: 100%;"></div>
+          </div>
+          <span id="health-text">100</span>
+        </div>
+      </div>
+
+      <!-- Center Crosshair -->
+      <div class="crosshair">+</div>
+    </div>
+
   <script src="https://cloudflare.com"></script>
 </head>
 <body>
