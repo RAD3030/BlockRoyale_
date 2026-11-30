@@ -517,3 +517,58 @@ h2 {
   font-size: 0.85rem;
   color: #ffff55;
 }
+/* --- Milestone 4: Loot Prompts, Hotbar & Alive Counter --- */
+.hud-alive {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.78);
+  border: 2px solid #ffffff;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  color: #ffff55;
+}
+
+.interact-prompt {
+  display: none;
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid #ffd54f;
+  color: #ffd54f;
+  padding: 8px 14px;
+  font-size: 0.7rem;
+  pointer-events: none;
+}
+
+.hud-hotbar {
+  position: absolute;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.hotbar-slot {
+  background: rgba(0, 0, 0, 0.78);
+  border: 3px solid #555;
+  padding: 8px 10px;
+  font-size: 0.6rem;
+  color: #ccc;
+  min-width: 105px;
+  text-align: center;
+}
+
+.hotbar-slot.active {
+  border-color: #ffff55;
+  color: #ffffff;
+  background: rgba(60, 60, 20, 0.85);
+}
+
+.hotbar-slot.consumable {
+  border-color: #00e5ff;
+}
