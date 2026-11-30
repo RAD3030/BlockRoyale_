@@ -10,7 +10,6 @@
 </head>
 <body>
   <canvas id="bg-panorama"></canvas>
-
   <div id="app">
     <div id="screen-main" class="screen active">
       <div class="logo-wrapper">
@@ -35,13 +34,11 @@
         </svg>
         <div class="splash-text">1.8 Battle Royale!</div>
       </div>
-
       <div class="menu-buttons">
         <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Singleplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-multiplayer')">Multiplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-profile')">Profile</button>
       </div>
-
       <div class="footer-bar">
         <span>BlockRoyale 1.8.8-BR</span>
         <span>Chromebook WebGL Edition</span>
@@ -66,12 +63,10 @@
           </div>
         </div>
       </div>
-
       <div class="settings-strip">
         <label><input type="checkbox" id="sp-cheats"> Enable Cheats</label>
         <label class="epk-btn">Load .EPK <input type="file" accept=".epk" hidden onchange="alert('EPK World/Resource Package Loaded!')"></label>
       </div>
-
       <div class="sp-grid">
         <button class="mc-btn wide" onclick="alert('Dropping into ' + gameState.selectedWorld + '... (Milestone 3)')">Play Selected World</button>
         <button class="mc-btn accent" onclick="openScreen('screen-customize')">Customize World</button>
@@ -144,7 +139,6 @@
           </div>
           <button class="mc-btn accent" onclick="joinLocalQueue()">Join Local Match</button>
         </div>
-
         <div class="mp-box">
           <h3>Private Worlds (Invites)</h3>
           <p class="sub-info">Friend Invites & Custom Lobbies</p>
@@ -172,7 +166,6 @@
       </div>
     </div>
   </div>
-
   <script src="game.js"></script>
 </body>
 </html>
