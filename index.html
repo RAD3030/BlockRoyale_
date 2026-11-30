@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlockRoyale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="screen-main" class="screen active">
+      <div class="logo-container">
+        <h1 class="cracked-logo" data-text="BlockRoyale">BlockRoyale</h1>
+        <p class="splash-text">1.8 Battle Edition!</p>
+      </div>
+      <div class="menu-buttons">
+        <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Singleplayer</button>
+        <button class="mc-btn" onclick="openScreen('screen-multiplayer')">Multiplayer</button>
+        <button class="mc-btn" onclick="openScreen('screen-profile')">Profile</button>
+      </div>
+    </div>
+
+    <div id="screen-singleplayer" class="screen">
+      <h2>Select World</h2>
+      <div class="world-list">
+        <div class="world-item selected" onclick="selectWorld(this, 'Royale Island #1')">
+          <strong>Royale Island #1</strong>
+          <span>Survival Mode • Cheats: OFF • Ready</span>
+        </div>
+        <div class="world-item" onclick="selectWorld(this, 'Tilted Blocks')">
+          <strong>Tilted Blocks</strong>
+          <span>Battle Mode • Cheats: ON • Ready</span>
+        </div>
+      </div>
+
+      <div class="settings-box">
+        <label><input type="checkbox" id="sp-cheats"> Enable Cheats</label>
+        <label class="file-btn">Load .EPK File <input type="file" accept=".epk" hidden onchange="alert('EPK Package Loaded!')"></label>
+      </div>
+
+      <div class="button-grid">
+        <button class="mc-btn" onclick="alert('Launching World... (Milestone 3)')">Play Selected World</button>
+        <button class="mc-btn accent" onclick="openScreen('screen-cpu')">CPU Settings</button>
+        <button class="mc-btn" onclick="alert('Creating New World...')">Create New World</button>
+        <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
+      </div>
+    </div>
+
+    <div id="screen-cpu" class="screen">
+      <h2>CPU Bot Settings</h2>
+      <div class="panel">
+        <div class="slider-row">
+          <label>CPU Movement & Build Speed: <span id="cpu-speed-val">50</span>%</label>
+          <input type="range" id="cpu-speed" min="10" max="100" value="50" oninput="updateCPU()">
+        </div>
+        <div class="slider-row">
+          <label>CPU Aim Accuracy: <span id="cpu-acc-val">45</span>%</label>
+          <input type="range" id="cpu-acc" min="5" max="100" value="45" oninput="updateCPU()">
+        </div>
+        <div class="slider-row">
+          <label>Bot Count: <span id="cpu-count-val">15</span> Bots</label>
+          <input type="range" id="cpu-count" min="1" max="30" value="15" oninput="updateCPU()">
+        </div>
+      </div>
+      <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Done</button>
+    </div>
+
+    <div id="screen-multiplayer" class="screen">
+      <h2>Play Multiplayer</h2>
+      <div class="mp-columns">
+        <div class="mp-box">
+          <h3>Local Worlds (Always-On)</h3>
+          <p class="sub-info">4-Player Queue • Last One Standing</p>
+          <div class="world-item selected">
+            <strong>Global Arena #1</strong>
+            <span id="queue-status">Players in Queue: 1 / 4</span>
+          </div>
+          <button class="mc-btn accent" onclick="joinLocalQueue()">Join Queue</button>
+        </div>
+
+        <div class="mp-box">
+          <h3>Private Worlds (Invites)</h3>
+          <p class="sub-info">Active Friend Invites</p>
+          <div class="world-item">
+            <strong>No active invites</strong>
+            <span>Ask a friend to invite you</span>
+          </div>
+          <button class="mc-btn" onclick="alert('Direct Connect coming in Milestone 5!')">Direct Connect</button>
+        </div>
+      </div>
+      <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
+    </div>
+
+    <div id="screen-profile" class="screen">
+      <h2>Player Profile</h2>
+      <div class="panel">
+        <label>Player Username:</label>
+        <input type="text" id="player-name" class="mc-input" value="BlockPlayer18">
+      </div>
+      <div class="menu-buttons">
+        <button class="mc-btn accent" onclick="alert('3D Skin Studio unlocks in Milestone 2!')">Create Skin</button>
+        <button class="mc-btn" onclick="saveProfile()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
