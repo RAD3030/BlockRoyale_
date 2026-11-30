@@ -154,17 +154,73 @@
       <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
     </div>
 
-    <div id="screen-profile" class="screen dirt-bg">
+        <div id="screen-profile" class="screen dirt-bg">
       <h2>Player Profile</h2>
       <div class="panel">
         <label>In-Game Name:</label>
         <input type="text" id="player-name" class="mc-input" value="BlockPlayer18">
       </div>
       <div class="menu-buttons">
-        <button class="mc-btn accent" onclick="alert('3D Skin Studio unlocks next in Milestone 2!')">Create Skin</button>
+        <button class="mc-btn accent" onclick="openSkinStudio()">Create Skin</button>
         <button class="mc-btn" onclick="saveProfile()">Done</button>
       </div>
     </div>
+
+    <div id="screen-skin-studio" class="screen dirt-bg">
+      <h2>3D Skin Creator Studio</h2>
+      <div class="studio-layout">
+        <!-- Left: 3D Rotatable Viewport -->
+        <div class="viewport-box">
+          <div id="skin-canvas-container"></div>
+          <div class="viewport-hint">Drag to Rotate • Click Pixels to Paint</div>
+        </div>
+
+        <!-- Right: Painting Tools, Palette & 3D Effects -->
+        <div class="studio-controls">
+          <div class="control-group">
+            <h3>Painting Tools</h3>
+            <div class="tool-row">
+              <button class="mc-btn tool-btn active" id="tool-pencil" onclick="setTool('pencil')">✏️ Pencil</button>
+              <button class="mc-btn tool-btn" id="tool-eraser" onclick="setTool('eraser')">🧽 Eraser</button>
+              <button class="mc-btn tool-btn" id="tool-fill" onclick="setTool('fill')">🪣 Fill</button>
+            </div>
+            <div class="palette-grid" id="color-palette"></div>
+          </div>
+
+          <div class="control-group">
+            <h3>3D Gear & Effects</h3>
+            <div class="gear-grid">
+              <button class="mc-btn gear-btn" onclick="toggleGear('hood', this)">Hood</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('robe', this)">Robe</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('hat', this)">Hat</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('cape', this)">Cape</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('fire', this)">Fire Effect</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('sunglasses', this)">Sunglasses</button>
+              <button class="mc-btn gear-btn" onclick="toggleGear('visor', this)">Visor</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="grid-toggle">
+              <input type="checkbox" id="toggle-grid" checked onchange="togglePixelGrid()"> Show Interactive Pixel Grid
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button class="mc-btn accent" onclick="openScreen('screen-profile')">Save & Back</button>
+      </div>
+    </div>
+
+    <div class="button-row">
+        <button class="mc-btn accent" onclick="openScreen('screen-profile')">Save & Back</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
   </div>
   <script src="game.js"></script>
 </body>
