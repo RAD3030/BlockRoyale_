@@ -3,54 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BlockRoyale</title>
+  <title>BlockRoyale 1.8</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cloudflare.com"></script>
 </head>
 <body>
+  <canvas id="bg-panorama"></canvas>
+
   <div id="app">
     <div id="screen-main" class="screen active">
-      <div class="logo-container">
-        <h1 class="cracked-logo" data-text="BlockRoyale">BlockRoyale</h1>
-        <p class="splash-text">1.8 Battle Edition!</p>
+      <div class="logo-wrapper">
+        <svg class="logo-svg" viewBox="0 0 820 150" xmlns="http://w3.org">
+          <defs>
+            <filter id="block-shadow" x="-10%" y="-10%" width="120%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="#000000"/>
+              <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ffffff" flood-opacity="0.4"/>
+            </filter>
+          </defs>
+          <text x="50%" y="95" text-anchor="middle" class="logo-base" filter="url(#block-shadow)">BLOCKROYALE</text>
+          <g class="logo-cracks">
+            <polyline points="85,35 102,58 92,75 115,102" />
+            <polyline points="102,58 122,52" />
+            <polyline points="225,28 215,55 232,78 218,108" />
+            <polyline points="355,32 370,62 358,85 375,106" />
+            <polyline points="370,62 390,55" />
+            <polyline points="495,30 482,60 502,80 488,108" />
+            <polyline points="625,35 640,65 628,88 645,105" />
+            <polyline points="735,30 720,60 738,82 722,108" />
+          </g>
+        </svg>
+        <div class="splash-text">1.8 Battle Royale!</div>
       </div>
+
       <div class="menu-buttons">
         <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Singleplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-multiplayer')">Multiplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-profile')">Profile</button>
       </div>
+
+      <div class="footer-bar">
+        <span>BlockRoyale 1.8.8-BR</span>
+        <span>Chromebook WebGL Edition</span>
+      </div>
     </div>
 
-    <div id="screen-singleplayer" class="screen">
+    <div id="screen-singleplayer" class="screen dirt-bg">
       <h2>Select World</h2>
       <div class="world-list">
         <div class="world-item selected" onclick="selectWorld(this, 'Royale Island #1')">
-          <strong>Royale Island #1</strong>
-          <span>Survival Mode • Cheats: OFF • Ready</span>
+          <div class="world-icon"></div>
+          <div class="world-meta">
+            <strong>Royale Island #1</strong>
+            <span>11/30/2026 • Survival Mode • Cheats: OFF</span>
+          </div>
         </div>
         <div class="world-item" onclick="selectWorld(this, 'Tilted Blocks')">
-          <strong>Tilted Blocks</strong>
-          <span>Battle Mode • Cheats: ON • Ready</span>
+          <div class="world-icon island2"></div>
+          <div class="world-meta">
+            <strong>Tilted Blocks</strong>
+            <span>11/30/2026 • Battle Mode • Cheats: ON</span>
+          </div>
         </div>
       </div>
 
-      <div class="settings-box">
+      <div class="settings-strip">
         <label><input type="checkbox" id="sp-cheats"> Enable Cheats</label>
-        <label class="file-btn">Load .EPK File <input type="file" accept=".epk" hidden onchange="alert('EPK Package Loaded!')"></label>
+        <label class="epk-btn">Load .EPK <input type="file" accept=".epk" hidden onchange="alert('EPK World/Resource Package Loaded!')"></label>
       </div>
 
-      <div class="button-grid">
-        <button class="mc-btn" onclick="alert('Launching World... (Milestone 3)')">Play Selected World</button>
-        <button class="mc-btn accent" onclick="openScreen('screen-cpu')">CPU Settings</button>
-        <button class="mc-btn" onclick="alert('Creating New World...')">Create New World</button>
+      <div class="sp-grid">
+        <button class="mc-btn wide" onclick="alert('Dropping into ' + gameState.selectedWorld + '... (Milestone 3)')">Play Selected World</button>
+        <button class="mc-btn accent" onclick="openScreen('screen-customize')">Customize World</button>
+        <button class="mc-btn accent" onclick="openScreen('screen-cpu')">CPU</button>
+        <button class="mc-btn" onclick="alert('New World Created!')">Create New World</button>
         <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
       </div>
     </div>
 
-    <div id="screen-cpu" class="screen">
+    <div id="screen-customize" class="screen dirt-bg">
+      <h2>Customize Battle World</h2>
+      <div class="panel">
+        <div class="slider-row">
+          <label>Building Density: <span id="cust-build-val">High</span></label>
+          <select id="cust-build" class="mc-select" onchange="updateCustomize()">
+            <option value="Low">Low (Open Fields)</option>
+            <option value="Medium">Medium (Balanced)</option>
+            <option value="High" selected>High (Dense Cities)</option>
+          </select>
+        </div>
+        <div class="slider-row">
+          <label>Chest & Loot Spawn Rate: <span id="cust-loot-val">100</span>%</label>
+          <input type="range" id="cust-loot" min="25" max="200" value="100" oninput="updateCustomize()">
+        </div>
+        <div class="slider-row">
+          <label>Storm Shrink Speed: <span id="cust-storm-val">1.0</span>x</label>
+          <input type="range" id="cust-storm" min="0.5" max="3.0" step="0.5" value="1.0" oninput="updateCustomize()">
+        </div>
+        <div class="slider-row">
+          <label>Max Players in Match: <span id="cust-players-val">20</span></label>
+          <input type="range" id="cust-players" min="4" max="50" value="20" oninput="updateCustomize()">
+        </div>
+      </div>
+      <div class="button-row">
+        <button class="mc-btn accent" onclick="openScreen('screen-singleplayer')">Save Settings</button>
+        <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Cancel</button>
+      </div>
+    </div>
+
+    <div id="screen-cpu" class="screen dirt-bg">
       <h2>CPU Bot Settings</h2>
       <div class="panel">
         <div class="slider-row">
-          <label>CPU Movement & Build Speed: <span id="cpu-speed-val">50</span>%</label>
+          <label>CPU Speed (Movement & Building): <span id="cpu-speed-val">50</span>%</label>
           <input type="range" id="cpu-speed" min="10" max="100" value="50" oninput="updateCPU()">
         </div>
         <div class="slider-row">
@@ -58,47 +123,51 @@
           <input type="range" id="cpu-acc" min="5" max="100" value="45" oninput="updateCPU()">
         </div>
         <div class="slider-row">
-          <label>Bot Count: <span id="cpu-count-val">15</span> Bots</label>
+          <label>Number of CPU Bots: <span id="cpu-count-val">15</span></label>
           <input type="range" id="cpu-count" min="1" max="30" value="15" oninput="updateCPU()">
         </div>
       </div>
       <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Done</button>
     </div>
 
-    <div id="screen-multiplayer" class="screen">
+    <div id="screen-multiplayer" class="screen dirt-bg">
       <h2>Play Multiplayer</h2>
       <div class="mp-columns">
         <div class="mp-box">
           <h3>Local Worlds (Always-On)</h3>
-          <p class="sub-info">4-Player Queue • Last One Standing</p>
+          <p class="sub-info">Up to 4 Players • Last One Standing</p>
           <div class="world-item selected">
-            <strong>Global Arena #1</strong>
-            <span id="queue-status">Players in Queue: 1 / 4</span>
+            <div class="world-meta">
+              <strong>Global Arena #1</strong>
+              <span id="queue-status">Queue: 1 / 4 Players • Open</span>
+            </div>
           </div>
-          <button class="mc-btn accent" onclick="joinLocalQueue()">Join Queue</button>
+          <button class="mc-btn accent" onclick="joinLocalQueue()">Join Local Match</button>
         </div>
 
         <div class="mp-box">
           <h3>Private Worlds (Invites)</h3>
-          <p class="sub-info">Active Friend Invites</p>
+          <p class="sub-info">Friend Invites & Custom Lobbies</p>
           <div class="world-item">
-            <strong>No active invites</strong>
-            <span>Ask a friend to invite you</span>
+            <div class="world-meta">
+              <strong>No Pending Invites</strong>
+              <span>Waiting for host invite...</span>
+            </div>
           </div>
-          <button class="mc-btn" onclick="alert('Direct Connect coming in Milestone 5!')">Direct Connect</button>
+          <button class="mc-btn" onclick="alert('Direct Connect unlocks in Milestone 5!')">Direct Connect</button>
         </div>
       </div>
       <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
     </div>
 
-    <div id="screen-profile" class="screen">
+    <div id="screen-profile" class="screen dirt-bg">
       <h2>Player Profile</h2>
       <div class="panel">
-        <label>Player Username:</label>
+        <label>In-Game Name:</label>
         <input type="text" id="player-name" class="mc-input" value="BlockPlayer18">
       </div>
       <div class="menu-buttons">
-        <button class="mc-btn accent" onclick="alert('3D Skin Studio unlocks in Milestone 2!')">Create Skin</button>
+        <button class="mc-btn accent" onclick="alert('3D Skin Studio unlocks next in Milestone 2!')">Create Skin</button>
         <button class="mc-btn" onclick="saveProfile()">Done</button>
       </div>
     </div>
