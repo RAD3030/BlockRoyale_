@@ -101,8 +101,8 @@ function joinLocalQueue() {
     document.getElementById('queue-status').textContent =
       `Queue: ${gameState.queuePlayers} / 4 Players • Open`;
   }
-  if (gameState.queuePlayers === 4) {
-    alert('4/4 Players Ready! Match starting... (3D Arena unlocks in Milestone 3)');
+    if (gameState.queuePlayers === 4) {
+    startMatch();
   }
 }
 
