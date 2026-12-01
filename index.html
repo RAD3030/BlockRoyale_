@@ -6,49 +6,13 @@
   <title>BlockRoyale 1.8</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-      <div id="screen-game" class="screen">
-      <canvas id="game-canvas"></canvas>
-
-      <!-- Top-Right Live Minimap -->
-      <div class="hud-minimap-box">
-        <canvas id="minimap" width="150" height="150"></canvas>
-        <div id="storm-timer">Storm: Safe</div>
-      </div>
-
-      <!-- Top-Left Controls & Status -->
-      <div class="hud-top-left">
-        <div id="hud-mode-label">Dropping In...</div>
-        <div class="controls-tip">Click Screen to Lock Aim • WASD Move • Space Jump/Glide • Shift Sprint</div>
-        <button class="mc-btn small-btn" onclick="exitMatch()">Leave Match</button>
-      </div>
-
-      <!-- Bottom-Center Health & Shield Bars -->
-      <div class="hud-bars">
-        <div class="bar-row">
-          <span>SHIELD</span>
-          <div class="bar-track">
-            <div id="shield-fill" class="bar-fill shield" style="width: 50%;"></div>
-          </div>
-          <span id="shield-text">50</span>
-        </div>
-        <div class="bar-row">
-          <span>HEALTH</span>
-          <div class="bar-track">
-            <div id="health-fill" class="bar-fill health" style="width: 100%;"></div>
-          </div>
-          <span id="health-text">100</span>
-        </div>
-      </div>
-
-      <!-- Center Crosshair -->
-      <div class="crosshair">+</div>
-    </div>
-
   <script src="https://cloudflare.com"></script>
 </head>
 <body>
   <canvas id="bg-panorama"></canvas>
+
   <div id="app">
+    <!-- MAIN MENU -->
     <div id="screen-main" class="screen active">
       <div class="logo-wrapper">
         <svg class="logo-svg" viewBox="0 0 820 150" xmlns="http://w3.org">
@@ -72,17 +36,20 @@
         </svg>
         <div class="splash-text">1.8 Battle Royale!</div>
       </div>
+
       <div class="menu-buttons">
         <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Singleplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-multiplayer')">Multiplayer</button>
         <button class="mc-btn" onclick="openScreen('screen-profile')">Profile</button>
       </div>
+
       <div class="footer-bar">
         <span>BlockRoyale 1.8.8-BR</span>
         <span>Chromebook WebGL Edition</span>
       </div>
     </div>
 
+    <!-- SINGLEPLAYER MENU -->
     <div id="screen-singleplayer" class="screen dirt-bg">
       <h2>Select World</h2>
       <div class="world-list">
@@ -101,10 +68,12 @@
           </div>
         </div>
       </div>
+
       <div class="settings-strip">
         <label><input type="checkbox" id="sp-cheats"> Enable Cheats</label>
         <label class="epk-btn">Load .EPK <input type="file" accept=".epk" hidden onchange="alert('EPK World/Resource Package Loaded!')"></label>
       </div>
+
       <div class="sp-grid">
         <button class="mc-btn wide" onclick="startMatch()">Play Selected World</button>
         <button class="mc-btn accent" onclick="openScreen('screen-customize')">Customize World</button>
@@ -114,6 +83,7 @@
       </div>
     </div>
 
+    <!-- CUSTOMIZE WORLD MENU -->
     <div id="screen-customize" class="screen dirt-bg">
       <h2>Customize Battle World</h2>
       <div class="panel">
@@ -126,7 +96,7 @@
           </select>
         </div>
         <div class="slider-row">
-          <label>Chest & Loot Spawn Rate: <span id="cust-loot-val">100</span>%</label>
+          <label>Chest &amp; Loot Spawn Rate: <span id="cust-loot-val">100</span>%</label>
           <input type="range" id="cust-loot" min="25" max="200" value="100" oninput="updateCustomize()">
         </div>
         <div class="slider-row">
@@ -144,11 +114,12 @@
       </div>
     </div>
 
+    <!-- CPU BOT SETTINGS MENU -->
     <div id="screen-cpu" class="screen dirt-bg">
       <h2>CPU Bot Settings</h2>
       <div class="panel">
         <div class="slider-row">
-          <label>CPU Speed (Movement & Building): <span id="cpu-speed-val">50</span>%</label>
+          <label>CPU Speed (Movement &amp; Building): <span id="cpu-speed-val">50</span>%</label>
           <input type="range" id="cpu-speed" min="10" max="100" value="50" oninput="updateCPU()">
         </div>
         <div class="slider-row">
@@ -163,6 +134,7 @@
       <button class="mc-btn" onclick="openScreen('screen-singleplayer')">Done</button>
     </div>
 
+    <!-- MULTIPLAYER MENU -->
     <div id="screen-multiplayer" class="screen dirt-bg">
       <h2>Play Multiplayer</h2>
       <div class="mp-columns">
@@ -177,9 +149,10 @@
           </div>
           <button class="mc-btn accent" onclick="joinLocalQueue()">Join Local Match</button>
         </div>
+
         <div class="mp-box">
           <h3>Private Worlds (Invites)</h3>
-          <p class="sub-info">Friend Invites & Custom Lobbies</p>
+          <p class="sub-info">Friend Invites &amp; Custom Lobbies</p>
           <div class="world-item">
             <div class="world-meta">
               <strong>No Pending Invites</strong>
@@ -192,74 +165,63 @@
       <button class="mc-btn" onclick="openScreen('screen-main')">Cancel</button>
     </div>
 
-        <div id="screen-profile" class="screen dirt-bg">
+    <!-- PROFILE MENU -->
+    <div id="screen-profile" class="screen dirt-bg">
       <h2>Player Profile</h2>
       <div class="panel">
         <label>In-Game Name:</label>
         <input type="text" id="player-name" class="mc-input" value="BlockPlayer18">
       </div>
       <div class="menu-buttons">
-        <button class="mc-btn accent" onclick="openSkinStudio()">Create Skin</button>
+        <button class="mc-btn accent" onclick="alert('3D Skin Studio unlocks next in Milestone 2!')">Create Skin</button>
         <button class="mc-btn" onclick="saveProfile()">Done</button>
       </div>
     </div>
 
-    <div id="screen-skin-studio" class="screen dirt-bg">
-      <h2>3D Skin Creator Studio</h2>
-      <div class="studio-layout">
-        <!-- Left: 3D Rotatable Viewport -->
-        <div class="viewport-box">
-          <div id="skin-canvas-container"></div>
-          <div class="viewport-hint">Drag to Rotate • Click Pixels to Paint</div>
+    <!-- IN-GAME 3D BATTLE ROYALE SCREEN -->
+    <div id="screen-game" class="screen">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top-Left Status & Leave Button -->
+      <div class="hud-top-left">
+        <div id="hud-mode-label">World: Royale Island #1</div>
+        <div id="storm-timer">Storm Radius: 115m</div>
+        <button class="mc-btn small-btn" onclick="exitMatch()">Leave Match</button>
+      </div>
+
+      <!-- Top-Center Alive Counter & Chest Prompt -->
+      <div class="hud-alive" id="hud-alive">Alive: 16</div>
+      <div class="interact-prompt" id="interact-prompt">Press [E] to Open Chest</div>
+
+      <!-- Top-Right Live Minimap -->
+      <canvas id="minimap" width="140" height="140"></canvas>
+
+      <!-- 5-Slot Weapon & Consumable Hotbar -->
+      <div class="hud-hotbar" id="hud-hotbar">
+        <div class="hotbar-slot active" data-slot="0">1: Pistol</div>
+        <div class="hotbar-slot" data-slot="1">2: Empty</div>
+        <div class="hotbar-slot" data-slot="2">3: Empty</div>
+        <div class="hotbar-slot" data-slot="3">4: Empty</div>
+        <div class="hotbar-slot" data-slot="4">5: Empty</div>
+      </div>
+
+      <!-- Bottom-Center Shield & Health Bars -->
+      <div class="hud-bars">
+        <div class="bar-wrap shield-bar">
+          <div class="bar-fill" id="shield-fill" style="width: 50%;"></div>
+          <span>SHIELD: <b id="shield-text">50</b></span>
         </div>
-
-        <!-- Right: Painting Tools, Palette & 3D Effects -->
-        <div class="studio-controls">
-          <div class="control-group">
-            <h3>Painting Tools</h3>
-            <div class="tool-row">
-              <button class="mc-btn tool-btn active" id="tool-pencil" onclick="setTool('pencil')">✏️ Pencil</button>
-              <button class="mc-btn tool-btn" id="tool-eraser" onclick="setTool('eraser')">🧽 Eraser</button>
-              <button class="mc-btn tool-btn" id="tool-fill" onclick="setTool('fill')">🪣 Fill</button>
-            </div>
-            <div class="palette-grid" id="color-palette"></div>
-          </div>
-
-          <div class="control-group">
-            <h3>3D Gear & Effects</h3>
-            <div class="gear-grid">
-              <button class="mc-btn gear-btn" onclick="toggleGear('hood', this)">Hood</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('robe', this)">Robe</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('hat', this)">Hat</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('cape', this)">Cape</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('fire', this)">Fire Effect</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('sunglasses', this)">Sunglasses</button>
-              <button class="mc-btn gear-btn" onclick="toggleGear('visor', this)">Visor</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <label class="grid-toggle">
-              <input type="checkbox" id="toggle-grid" checked onchange="togglePixelGrid()"> Show Interactive Pixel Grid
-            </label>
-          </div>
+        <div class="bar-wrap health-bar">
+          <div class="bar-fill" id="health-fill" style="width: 100%;"></div>
+          <span>HEALTH: <b id="health-text">100</b></span>
         </div>
       </div>
 
-      <div class="button-row">
-        <button class="mc-btn accent" onclick="openScreen('screen-profile')">Save & Back</button>
-      </div>
+      <!-- Center Crosshair -->
+      <div class="crosshair">+</div>
     </div>
+  </div>
 
-    <div class="button-row">
-        <button class="mc-btn accent" onclick="openScreen('screen-profile')">Save & Back</button>
-      </div>
-    </div>
-  </div>
-  <script src="game.js"></script>
-</body>
-</html>
-  </div>
   <script src="game.js"></script>
 </body>
 </html>
