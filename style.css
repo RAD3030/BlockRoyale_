@@ -140,6 +140,12 @@ h2 {
   background: #3c9640;
 }
 
+.mc-btn.small-btn {
+  padding: 8px 12px;
+  font-size: 0.65rem;
+  margin-top: 6px;
+}
+
 .footer-bar {
   position: absolute;
   bottom: 10px;
@@ -270,259 +276,59 @@ h2 {
   flex-direction: column;
   gap: 12px;
 }
-/* --- Milestone 2: 3D Skin Creator Studio --- */
-.studio-layout {
-  display: flex;
-  gap: 20px;
-  width: 100%;
-  max-width: 960px;
-  height: 440px;
-}
 
-.viewport-box {
-  flex: 1;
-  background: #050505;
-  border: 3px solid #555;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-#skin-canvas-container {
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-}
-
-#skin-canvas-container:active {
-  cursor: grabbing;
-}
-
-.viewport-hint {
-  position: absolute;
-  bottom: 8px;
-  width: 100%;
-  text-align: center;
-  font-size: 0.58rem;
-  color: #888;
-  pointer-events: none;
-}
-
-.studio-controls {
-  width: 420px;
-  background: rgba(0, 0, 0, 0.82);
-  border: 3px solid #555;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  overflow-y: auto;
-}
-
-.control-group h3 {
-  font-size: 0.75rem;
+.mp-box h3 {
+  font-size: 0.85rem;
   color: #ffff55;
-  margin-bottom: 10px;
-  text-align: left;
 }
 
-.tool-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.tool-btn {
-  padding: 10px 6px;
-  font-size: 0.65rem;
-}
-
-.tool-btn.active {
-  background: #2f7a32;
-  border-color: #ffffff;
-  color: #ffffa0;
-}
-
-.palette-grid {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 6px;
-}
-
-.swatch {
-  aspect-ratio: 1;
-  border: 2px solid #000;
-  cursor: pointer;
-}
-
-.swatch.selected {
-  border: 3px solid #ffffff;
-  transform: scale(1.12);
-}
-
-.gear-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.gear-btn {
-  padding: 9px 8px;
-  font-size: 0.65rem;
-}
-
-.gear-btn.active {
-  background: #3b6ea5;
-  border-color: #ffffff;
-  color: #ffffa0;
-}
-
-.grid-toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.68rem;
-  cursor: pointer;
-}
-/* --- Milestone 3: 3D Arena & Battle Royale HUD --- */
+/* --- Milestone 3 & 4: In-Game 3D Arena & HUD --- */
 #screen-game {
   padding: 0;
-  position: relative;
 }
 
 #game-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
-  display: block;
-}
-
-.hud-minimap-box {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  background: rgba(0, 0, 0, 0.78);
-  border: 3px solid #555;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-#minimap {
-  border: 2px solid #000;
-  background: #2e7d32;
-}
-
-#storm-timer {
-  font-size: 0.6rem;
-  color: #e040fb;
+  z-index: 0;
 }
 
 .hud-top-left {
   position: absolute;
   top: 16px;
   left: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-#hud-mode-label {
+  z-index: 2;
   background: rgba(0, 0, 0, 0.75);
-  border: 2px solid #ffff55;
-  color: #ffff55;
-  padding: 8px 12px;
-  font-size: 0.75rem;
-}
-
-.controls-tip {
-  background: rgba(0, 0, 0, 0.65);
-  padding: 6px 10px;
-  font-size: 0.58rem;
-  color: #ddd;
-}
-
-.small-btn {
-  padding: 8px 12px;
-  font-size: 0.65rem;
-}
-
-.hud-bars {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 380px;
-  background: rgba(0, 0, 0, 0.78);
-  border: 3px solid #555;
+  border: 2px solid #555;
   padding: 10px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  font-size: 0.68rem;
 }
 
-.bar-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.65rem;
+#storm-timer {
+  color: #e040fb;
 }
 
-.bar-row span:first-child {
-  width: 65px;
-  text-align: left;
-}
-
-.bar-row span:last-child {
-  width: 34px;
-  text-align: right;
-}
-
-.bar-track {
-  flex: 1;
-  height: 16px;
-  background: #222;
-  border: 2px solid #000;
-}
-
-.bar-fill {
-  height: 100%;
-  transition: width 0.15s;
-}
-
-.bar-fill.shield {
-  background: #00b0ff;
-}
-
-.bar-fill.health {
-  background: #43a047;
-}
-
-.crosshair {
+#minimap {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 1.1rem;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: 1px 1px #000;
-  pointer-events: none;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  border: 3px solid #ffffff;
+  background: #1b5e20;
 }
 
-.mp-box h3 {
-  font-size: 0.85rem;
-  color: #ffff55;
-}
-/* --- Milestone 4: Loot Prompts, Hotbar & Alive Counter --- */
 .hud-alive {
   position: absolute;
   top: 16px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
   background: rgba(0, 0, 0, 0.78);
   border: 2px solid #ffffff;
   padding: 8px 14px;
@@ -536,6 +342,7 @@ h2 {
   top: 56%;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
   background: rgba(0, 0, 0, 0.85);
   border: 2px solid #ffd54f;
   color: #ffd54f;
@@ -549,6 +356,7 @@ h2 {
   bottom: 92px;
   left: 50%;
   transform: translateX(-50%);
+  z-index: 2;
   display: flex;
   gap: 8px;
 }
@@ -571,4 +379,62 @@ h2 {
 
 .hotbar-slot.consumable {
   border-color: #00e5ff;
+}
+
+.hud-bars {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-wrap {
+  position: relative;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 3px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  text-shadow: 2px 2px #000;
+}
+
+.bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  transition: width 0.15s ease;
+}
+
+.bar-wrap span {
+  position: relative;
+  z-index: 1;
+}
+
+.shield-bar .bar-fill {
+  background: #0288d1;
+}
+
+.health-bar .bar-fill {
+  background: #2e7d32;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 1.2rem;
+  color: #ffffff;
+  text-shadow: 2px 2px #000;
+  pointer-events: none;
 }
