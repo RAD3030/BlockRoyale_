@@ -10,13 +10,11 @@ scene.fog = new THREE.Fog(0x6ba6ff, 15, 65);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 100);
 camera.position.set(0, 12, 0);
 
-// Lighting
 const sun = new THREE.DirectionalLight(0xffffff, 1.1);
 sun.position.set(20, 40, 20);
 scene.add(sun);
 scene.add(new THREE.AmbientLight(0x8899aa, 0.8));
 
-// Build Voxel Floating Islands around the Camera
 const grassMat = new THREE.MeshLambertMaterial({ color: 0x4caf50 });
 const dirtMat = new THREE.MeshLambertMaterial({ color: 0x6d4c41 });
 const stoneMat = new THREE.MeshLambertMaterial({ color: 0x808080 });
@@ -34,7 +32,6 @@ for (let i = 0; i < 140; i++) {
   scene.add(block);
 }
 
-// Slowly spin the panorama camera like classic 1.8
 function animatePanorama() {
   requestAnimationFrame(animatePanorama);
   camera.rotation.y += 0.0018;
@@ -104,7 +101,7 @@ function joinLocalQueue() {
   if (gameState.queuePlayers < 4) {
     gameState.queuePlayers++;
     document.getElementById('queue-status').textContent =
-      `Queue: ${gameState.queuePlayers} / 4 Players • Open`;
+      'Queue: ' + gameState.queuePlayers + ' / 4 Players • Open';
   }
   if (gameState.queuePlayers === 4) {
     startMatch();
@@ -117,7 +114,7 @@ function saveProfile() {
   openScreen('screen-main');
 }
 
-// --- 3. Procedural 16x16 Pixel Texture Generator (1.8 Voxel Look) ---
+// --- 3. Procedural 16x16 Pixel Texture Generator ---
 function makePixelTexture(baseColors, repeatX = 1, repeatY = 1) {
   const texCanvas = document.createElement('canvas');
   texCanvas.width = 16;
@@ -140,7 +137,7 @@ function makePixelTexture(baseColors, repeatX = 1, repeatY = 1) {
   return tex;
 }
 
-// --- 4. Milestone 3 & 4: 3D Arena, Loot Chests, Guns, Consumables & AI Bots ---
+// --- 4. 3D Arena, Loot Chests, Guns, Consumables & AI Bots ---
 let matchActive = false;
 let arenaScene, arenaCamera, arenaRenderer;
 let stormMesh, gunViewModel, stormRadius = 115;
@@ -242,7 +239,6 @@ function initArena() {
   arenaRenderer = new THREE.WebGLRenderer({ canvas, antialias: false });
   arenaRenderer.setSize(window.innerWidth, window.innerHeight);
 
-  // First-Person Viewmodel Weapon
   arenaScene.add(arenaCamera);
   gunViewModel = new THREE.Mesh(
     new THREE.BoxGeometry(0.18, 0.22, 0.65),
@@ -251,13 +247,11 @@ function initArena() {
   gunViewModel.position.set(0.35, -0.32, -0.55);
   arenaCamera.add(gunViewModel);
 
-  // Lighting
   const sun = new THREE.DirectionalLight(0xffffff, 1.15);
   sun.position.set(50, 90, 40);
   arenaScene.add(sun);
   arenaScene.add(new THREE.AmbientLight(0x8899aa, 0.75));
 
-  // Textured Water & 16x16 Pixel Grass Island
   const waterTex = makePixelTexture(['#1565c0', '#1976d2', '#0d47a1', '#1e88e5'], 120, 120);
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(500, 500),
@@ -275,7 +269,6 @@ function initArena() {
   island.position.y = -1;
   arenaScene.add(island);
 
-  // Build Enterable Voxel Structures with Pixel Textures & Loot Chests
   buildings.length = 0;
   chests.length = 0;
   const densityMap = { Low: 8, Medium: 16, High: 26 };
@@ -287,14 +280,15 @@ function initArena() {
   const brickTex = makePixelTexture(['#b71c1c', '#9a1717', '#c62828', '#8e1515'], 4, 3);
 
   const wallMats = [
-new THREE.MeshLambertMaterial({ map: woodTex }),
-new THREE.MeshLambertMaterial({ map: stoneTex }),
-new THREE.MeshLambertMaterial({ map: brickTex })
-];
-const chestMat = new THREE.MeshLambertMaterial({ color: 0xffb300, emissive: 0x553300 });
-for (let i = 0; i < buildingCount; i++) {
-const bw = 9;
-const bd = 9;
+    new THREE.MeshLambertMaterial({ map: woodTex }),
+    new THREE.MeshLambertMaterial({ map: stoneTex }),
+    new THREE.MeshLambertMaterial({ map: brickTex })
+  ];
+  const chestMat = new THREE.MeshLambertMaterial({ color: 0xffb300, emissive: 0x553300 });
+
+  for (let i = 0; i < buildingCount; i++) {
+    const bw = 9;
+    const bd = 9;
 const bh = 6;
 const bx = (Math.random() - 0.5) * (ISLAND_RADIUS * 1.55);
 const bz = (Math.random() - 0.5) * (ISLAND_RADIUS * 1.55);
@@ -323,7 +317,6 @@ arenaScene.add(chestMesh);
 chests.push({ x: bx, y: 0.5, z: bz - 2.2, opened: false, mesh: chestMesh });
 }
 }
-// Spawn Blocky 1.8 Oak Trees around the Island
 const trunkMat = new THREE.MeshLambertMaterial({ map: makePixelTexture(['#5d4037', '#4e342e', '#6d4c41'], 1, 3) });
 const leafMat = new THREE.MeshLambertMaterial({ map: makePixelTexture(['#2e7d32', '#1b5e20', '#388e3c'], 2, 2) });
 for (let t = 0; t < 35; t++) {
@@ -372,7 +365,6 @@ const pantsMat = new THREE.MeshLambertMaterial({ color: 0x3949ab });
 const skinMat = new THREE.MeshLambertMaterial({ color: 0xffcc80 });
 for (let i = 0; i < count; i++) {
 const botGroup = new THREE.Group();
-// Full 1.8 Blocky Player Model (Legs, Torso, Arms, Head)
 const leftLeg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.9, 0.45), pantsMat);
 leftLeg.position.set(-0.24, 0.45, 0);
 const rightLeg = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.9, 0.45), pantsMat);
@@ -431,7 +423,7 @@ function updateHotbarUI() {
 const slots = document.querySelectorAll('.hotbar-slot');
 slots.forEach((el, idx) => {
 const item = player.inventory[idx];
-el.textContent = ${idx + 1}: ${item || 'Empty'};
+el.textContent = (idx + 1) + ': ' + (item || 'Empty');
 el.classList.toggle('active', idx === player.activeSlot);
 el.classList.toggle('consumable', item === 'Chug Jug' || item === 'Shield Potion');
 });
@@ -445,7 +437,7 @@ chest.mesh.scale.y = 0.6;
 const lootPool = ['Assault Rifle', 'Shotgun', 'Sniper', 'SMG', 'Chug Jug', 'Shield Potion'];
 const drop = lootPool[Math.floor(Math.random() * lootPool.length)];
 givePlayerItem(drop);
-document.getElementById('hud-mode-label').textContent = Looted: ${drop}!;
+document.getElementById('hud-mode-label').textContent = 'Looted: ' + drop + '!';
 break;
 }
 }
@@ -474,11 +466,11 @@ player.inventory[player.activeSlot] = null;
 updateHUDBars();
 updateHotbarUI();
 updateGunViewModel();
-document.getElementById('hud-mode-label').textContent = Used ${itemName}!;
+document.getElementById('hud-mode-label').textContent = 'Used ' + itemName + '!';
 return;
 }
 player.fireCooldown = spec.cooldown;
-if (gunViewModel) gunViewModel.position.z = -0.42; // Recoil kick
+if (gunViewModel) gunViewModel.position.z = -0.42;
 const dir = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ'));
 for (let p = 0; p < spec.pellets; p++) {
 const spreadDir = dir.clone();
@@ -560,7 +552,7 @@ if (player.y <= 0) {
 player.y = 0;
 player.skyDropping = false;
 player.onGround = true;
-document.getElementById('hud-mode-label').textContent = World: ${gameState.selectedWorld};
+document.getElementById('hud-mode-label').textContent = 'World: ' + gameState.selectedWorld;
 }
 } else {
 if (keysPressed['Space'] && player.onGround) {
@@ -652,14 +644,14 @@ bot.alive = false;
 arenaScene.remove(bot.mesh);
 const remaining = updateAliveCounter();
 if (remaining === 1) {
-alert(VICTORY ROYALE! ${gameState.playerName} is the last one standing!);
+alert('VICTORY ROYALE! ' + gameState.playerName + ' is the last one standing!');
 exitMatch();
 }
 }
 function updateAliveCounter() {
 const aliveBots = bots.filter(b => b.alive).length;
 const totalAlive = aliveBots + 1;
-document.getElementById('hud-alive').textContent = Alive: ${totalAlive};
+document.getElementById('hud-alive').textContent = 'Alive: ' + totalAlive;
 return totalAlive;
 }
 function updateStorm(dt) {
@@ -681,7 +673,7 @@ stormDamageTick = 0;
 applyDamage(4);
 }
 } else {
-timerEl.textContent = Storm Radius: ${Math.round(stormRadius)}m;
+timerEl.textContent = 'Storm Radius: ' + Math.round(stormRadius) + 'm';
 timerEl.style.color = '#e040fb';
 }
 }
